@@ -6,6 +6,7 @@ node_modules/
 # Expo
 .expo/
 dist/
+dist-android/
 web-build/
 expo-env.d.ts
 
@@ -31,7 +32,12 @@ yarn-error.*
 *.pem
 
 # local env files
+.env
 .env*.local
+
+# PDFs generados (no suben al repositorio)
+*.pdf
+docs/*.pdf
 
 # typescript
 *.tsbuildinfo

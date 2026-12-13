@@ -1,23 +1,37 @@
 {
   "expo": {
-    "name": "SigaMobile",
-    "slug": "SigaMobile",
-    "version": "1.0.0",
+    "name": "SIGA Campo",
+    "slug": "sigamobile",
+    "version": "0.1.0",
     "orientation": "portrait",
     "icon": "./assets/images/icon.png",
-    "scheme": "sigamobile",
-    "userInterfaceStyle": "automatic",
+    "scheme": "siga",
+    "userInterfaceStyle": "light",
+    "newArchEnabled": true,
     "ios": {
-      "supportsTablet": true
+      "supportsTablet": true,
+      "bundleIdentifier": "uy.siga.mobile",
+      "infoPlist": {
+        "NSCameraUsageDescription": "SIGA usa la cámara para adjuntar fotos a los informes de campo.",
+        "NSLocationWhenInUseUsageDescription": "SIGA usa la ubicación para registrar dónde ocurrió el evento.",
+        "NSPhotoLibraryUsageDescription": "SIGA puede acceder a tus fotos para adjuntarlas a un informe."
+      }
     },
     "android": {
+      "package": "uy.siga.mobile",
       "adaptiveIcon": {
-        "backgroundColor": "#E6F4FE",
+        "backgroundColor": "#173d31",
         "foregroundImage": "./assets/images/android-icon-foreground.png",
         "backgroundImage": "./assets/images/android-icon-background.png",
         "monochromeImage": "./assets/images/android-icon-monochrome.png"
       },
-      "predictiveBackGestureEnabled": false
+      "predictiveBackGestureEnabled": false,
+      "usesCleartextTraffic": true,
+      "permissions": [
+        "CAMERA",
+        "ACCESS_COARSE_LOCATION",
+        "ACCESS_FINE_LOCATION"
+      ]
     },
     "web": {
       "bundler": "metro",
@@ -31,12 +45,26 @@
         {
           "image": "./assets/images/splash-icon.png",
           "resizeMode": "contain",
-          "backgroundColor": "#ffffff"
+          "backgroundColor": "#f7f6f0"
         }
-      ]
+      ],
+      [
+        "expo-camera",
+        {
+          "cameraPermission": "SIGA usa la cámara para adjuntar fotos a los informes de campo."
+        }
+      ],
+      [
+        "expo-location",
+        {
+          "locationWhenInUsePermission": "SIGA usa la ubicación para registrar dónde ocurrió el evento."
+        }
+      ],
+      "expo-secure-store",
+      "expo-sqlite"
     ],
     "experiments": {
-      "typedRoutes": true
+      "typedRoutes": false
     }
   }
 }
